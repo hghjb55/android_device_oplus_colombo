@@ -143,6 +143,7 @@ RECOVERY_SDCARD_ON_DATA := true
 TW_INCLUDE_MTP             := true
 TW_CUSTOM_CLOCK_POS        := 550
 TW_CUSTOM_CPU_TEMP_PATH    := "/sys/class/thermal/thermal_zone34/temp"
+TW_CUSTOM_BATTERY_PATH := /sys/class/power_supply/battery
 TARGET_RECOVERY_QCOM_RTC_FIX := true
 TW_HAS_EDL_MODE            := true
 TW_INCLUDE_FASTBOOTD       := true
