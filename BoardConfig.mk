@@ -1,4 +1,4 @@
-0DEVICE_PATH := device/oplus/colombo
+DEVICE_PATH := device/oplus/colombo
 
 # For building with minimal manifest
 ALLOW_MISSING_DEPENDENCIES := true
