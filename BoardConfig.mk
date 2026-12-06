@@ -1,4 +1,4 @@
-DEVICE_PATH := device/oplus/colombo
+0DEVICE_PATH := device/oplus/colombo
 
 # For building with minimal manifest
 ALLOW_MISSING_DEPENDENCIES := true
@@ -145,7 +145,7 @@ RECOVERY_SDCARD_ON_DATA := true
 #TW_EXCLUDE_DEFAULT_USB_INIT := true
 
 TW_INCLUDE_MTP             := true
-TW_CUSTOM_CLOCK_POS        := 550
+TW_CUSTOM_CLOCK_POS        := 560
 TW_CUSTOM_CPU_TEMP_PATH    := "/sys/class/thermal/thermal_zone34/temp"
 TW_USE_LEGACY_BATTERY_SERVICES := true
 TW_CUSTOM_BATTERY_PATH := /sys/class/power_supply/battery

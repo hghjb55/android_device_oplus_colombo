@@ -66,3 +66,22 @@ open(p, "w").write(s.replace(anchor, ins, 1))
 print("colombo: touch-cal patch applied")
 PY
 fi
+
+# 关屏保护：TWRP 关屏会关掉 CRTC，内核随之把触摸 IC 送进深睡且永不再唤醒。
+# TW_NO_SCREEN_BLANK 在 12.1 里没接线（blanktimer.cpp 由 gui/Android.bp 编译，
+# 拿不到 BoardConfig 的 LOCAL_CFLAGS），所以这里直接给它补个定义：
+# 关屏只降背光，不关 CRTC，触摸就不会睡。
+BT="$TOP/bootable/recovery/gui/blanktimer.cpp"
+if [ -f "$BT" ] && ! grep -q "colombo: keep panel on" "$BT"; then
+python3 - "$BT" <<'PY'
+import sys
+p = sys.argv[1]
+s = open(p).read()
+anchor = "#include <string>\n"
+if anchor not in s:
+    sys.stderr.write("colombo: blanktimer anchor missing, skipped\n")
+    sys.exit(1)
+open(p, "w").write(s.replace(anchor, "/* colombo: keep panel on */\n#define TW_NO_SCREEN_BLANK 1\n" + anchor, 1))
+print("colombo: blanktimer patched (keep panel on)")
+PY
+fi
