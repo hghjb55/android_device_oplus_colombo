@@ -8,11 +8,11 @@ echo "watchdog up $(getprop sys.usb.config)" > $LOG
   CTRL=$(getprop sys.usb.controller)
   [ -n "$CTRL" ] || CTRL=4e00000.dwc3
   i=0
-  while [ $i -lt 3600 ]; do
+  while true; do
     cfg=$(getprop sys.usb.config)
     case "$cfg" in
       mtp,adb|mtp)
-        if [ -e /dev/usb-ffs/mtp/ep1 ]; then
+        if [ -e /dev/usb-ffs/mtp/ep1 ] && [ -e /dev/usb-ffs/adb/ep1 ]; then
           cur=$(cat $G/UDC 2>/dev/null)
           if [ "$cur" != "$CTRL" ]; then
             echo 0x22D9 > $G/idVendor 2>/dev/null
@@ -24,13 +24,14 @@ echo "watchdog up $(getprop sys.usb.config)" > $LOG
             setprop sys.usb.state mtp,adb
             echo "$i cfg=$cfg old=[$cur] now=[$(cat $G/UDC 2>/dev/null)]" >> $LOG
           fi
+        elif [ "$(getprop init.svc.adbd)" != "running" ]; then
+          setprop ctl.start adbd
         fi
         ;;
     esac
     i=$((i + 1))
     sleep 1
   done
-  echo "watchdog exit $i" >> $LOG
 ) >/dev/null 2>&1 &
 
 exit 0
