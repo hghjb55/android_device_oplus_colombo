@@ -136,6 +136,10 @@ TW_THEME                := portrait_hdpi
 TW_EXTRA_LANGUAGES      := true
 TW_SCREEN_BLANK_ON_BOOT := true
 TW_INPUT_BLACKLIST      := "hbtp_vm"
+
+# 触摸坐标校准：sx sy ox oy（缩放x 缩放y 偏移x 偏移y），vendorsetup.sh 注入进
+# TWRP 的 evdev 事件层。运行时可覆盖：echo "1 1 0 -80" > /tmp/touch.cal
+COLOMBO_TOUCH_CAL := 1.0 1.0 0 -80
 TW_USE_TOOLBOX          := true
 RECOVERY_SDCARD_ON_DATA := true
 #TW_EXCLUDE_DEFAULT_USB_INIT := true
