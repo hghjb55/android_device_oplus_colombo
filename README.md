@@ -5,7 +5,7 @@
 - [x] Battery
 - [x] temperature
 - [x] Wipe
-- [ ] MTP&ADB
+- [x] MTP&ADB
 - [ ] Touch
 - [ ] Decrypt
 - [ ] ...
