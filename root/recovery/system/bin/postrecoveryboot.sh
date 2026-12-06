@@ -6,7 +6,6 @@ TP=/sys/bus/spi/drivers/ilitek,ili7807s
 
 echo "watchdog up $(getprop sys.usb.config)" > $LOG
 
-# 触摸坐标默认校准：sx sy ox oy（运行时可直接改这个文件，立即生效）
 
 # 触摸唤醒：内核只在关屏方向发 DRM 通知（MODE_SLEEP flag = 1），TWRP 接管屏幕
 # 那次会把触摸 IC 送进深睡且不再唤醒；唯一可靠的手段是让 SPI 驱动重新 probe
