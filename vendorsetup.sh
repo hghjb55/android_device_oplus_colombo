@@ -1,17 +1,13 @@
 #!/bin/bash
 COLOMBO_TREE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
-SRC="$COLOMBO_TREE/root/recovery"
-DST="$COLOMBO_TREE/recovery/root"
 TOP="$COLOMBO_TREE/../../.."
+REC_ROOT="$COLOMBO_TREE/recovery/root"
 
-# TWRP 只把 device/<vendor>/<device>/recovery/root 下的东西拷进 ramdisk。
-# root/recovery/init.rc 是原厂 recovery 的 init.rc，带过去会顶掉 TWRP 自己的，
-# 所以拷完必须删掉。
-if [ -d "$SRC" ]; then
-    rm -rf "$DST"
-    mkdir -p "$DST"
-    cp -a "$SRC/." "$DST/"
-    rm -f "$DST/init.rc"
+# ramdisk 内容现在直接在 recovery/root（标准布局），不用再 staging。
+# 唯一必须做的：删掉原厂 ColorOS 的 init.rc，否则它会顶掉 TWRP 自己的 init.rc。
+if [ -f "$REC_ROOT/init.rc" ]; then
+    rm -f "$REC_ROOT/init.rc"
+    echo "colombo: removed stock init.rc from recovery/root"
 fi
 
 # 触摸坐标校准：BoardConfig.mk 里的 COLOMBO_TOUCH_CAL = "sx sy ox oy"
